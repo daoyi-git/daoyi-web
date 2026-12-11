@@ -33,7 +33,7 @@ export function VideoSectionClient({
             <span className="grid size-10 place-items-center rounded-xl bg-secondary text-primary">
               <Clapperboard className="size-5" aria-hidden="true" />
             </span>
-            <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">
+            <h2 className="text-2xl font-bold text-foreground md:text-3xl">
               聖樂影音
             </h2>
           </div>

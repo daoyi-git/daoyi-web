@@ -45,7 +45,7 @@ export function Navbar() {
             priority
           />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="font-serif text-sm font-bold leading-tight text-foreground sm:text-base">
+            <span className="text-sm font-bold leading-tight text-foreground sm:text-base">
               {siteConfig.fullName}
             </span>
             <span className="hidden text-[10px] uppercase tracking-wider text-muted-foreground sm:block">
@@ -116,7 +116,7 @@ export function Navbar() {
                   height={36}
                   className="size-9 shrink-0"
                 />
-                <span className="font-serif text-sm font-bold leading-snug">{siteConfig.fullName}</span>
+                <span className="text-sm font-bold leading-snug">{siteConfig.fullName}</span>
               </SheetTitle>
               <nav className="flex flex-col overflow-y-auto p-3" aria-label="行動導覽">
                 {mainNav.map((item) =>

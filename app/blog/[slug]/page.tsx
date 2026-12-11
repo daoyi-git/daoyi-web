@@ -83,7 +83,7 @@ export default async function ArticlePage({
               <span>{article.authorName}</span>
             </div>
 
-            <h1 className="mt-4 font-serif text-2xl font-bold leading-snug text-foreground md:text-3xl">
+            <h1 className="mt-4 text-2xl font-bold leading-snug text-foreground md:text-3xl">
               {article.title}
             </h1>
 

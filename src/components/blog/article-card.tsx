@@ -39,7 +39,7 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
             </Badge>
             <time>{article.date}</time>
           </div>
-          <h2 className="font-serif text-2xl font-bold leading-snug text-foreground transition group-hover:text-primary">
+          <h2 className="text-2xl font-bold leading-snug text-foreground transition group-hover:text-primary">
             {article.title}
           </h2>
           <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
@@ -73,7 +73,7 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
           </Badge>
           <time>{article.date}</time>
         </div>
-        <h3 className="font-serif text-lg font-bold leading-snug text-foreground transition group-hover:text-primary">
+        <h3 className="text-lg font-bold leading-snug text-foreground transition group-hover:text-primary">
           {article.title}
         </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">

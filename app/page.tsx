@@ -39,7 +39,7 @@ export default async function HomePage() {
             <p className="mb-5 text-sm font-medium uppercase tracking-widest text-primary">
               社團法人新北市道一關懷協會
             </p>
-              <h1 className="mb-5 font-serif text-4xl font-bold leading-tight text-foreground drop-shadow-sm md:text-5xl md:drop-shadow-none">
+              <h1 className="mb-5 text-4xl font-bold leading-tight text-foreground drop-shadow-sm md:text-5xl md:drop-shadow-none">
               以關懷之心，
               <br />
               行修道之路
@@ -81,7 +81,7 @@ export default async function HomePage() {
             <p className="mb-2 text-sm font-medium uppercase tracking-widest text-primary">
               最新動態
             </p>
-            <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">
+            <h2 className="text-2xl font-bold text-foreground md:text-3xl">
               近期班會報導
             </h2>
           </div>

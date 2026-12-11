@@ -74,7 +74,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
       {/* 月曆 */}
       <div className="rounded-2xl border border-border bg-card p-4 shadow-warm md:p-6">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="font-serif text-xl font-bold text-foreground md:text-2xl">
+          <h2 className="text-xl font-bold text-foreground md:text-2xl">
             {year} 年 {MONTH_NAMES[month]}
           </h2>
           <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
       <aside>
         <div className="mb-4 flex items-center gap-2">
           <CalendarDays className="size-5 text-primary" aria-hidden="true" />
-          <h3 className="font-serif text-lg font-bold text-foreground">
+          <h3 className="text-lg font-bold text-foreground">
             本月活動
           </h3>
           <span className="ml-auto text-sm text-muted-foreground">
@@ -185,7 +185,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
                   className="flex gap-3 rounded-xl border border-border bg-card p-3 shadow-warm"
                 >
                   <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary text-center">
-                    <span className="font-serif text-base font-bold leading-none text-primary-deep">
+                    <span className="text-base font-bold leading-none text-primary-deep">
                       {d.getDate()}
                     </span>
                     <span className="text-[10px] text-muted-foreground">

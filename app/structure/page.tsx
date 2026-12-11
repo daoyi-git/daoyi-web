@@ -14,7 +14,7 @@ export default function StructurePage() {
         <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
           關於我們
         </p>
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-bold text-foreground md:text-4xl">
+        <h1 className="flex items-center gap-3 text-3xl font-bold text-foreground md:text-4xl">
           <Network className="size-8 text-primary" aria-hidden="true" />
           組織架構
         </h1>

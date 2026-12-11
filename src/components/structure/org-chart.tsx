@@ -3,7 +3,7 @@ import { topNode, councils, committees } from "@/src/config/structure";
 // 節點樣式
 function TopNode({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-xl bg-linear-to-br from-primary to-primary-deep px-8 py-4 text-center font-serif text-lg font-bold text-primary-foreground shadow-warm-lg">
+    <div className="rounded-xl bg-linear-to-br from-primary to-primary-deep px-8 py-4 text-center text-lg font-bold text-primary-foreground shadow-warm-lg">
       {children}
     </div>
   );
@@ -18,7 +18,7 @@ function CouncilNode({
 }) {
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="rounded-xl border border-border bg-card px-6 py-3 text-center font-serif text-base font-bold text-primary-deep shadow-warm">
+      <div className="rounded-xl border border-border bg-card px-6 py-3 text-center text-base font-bold text-primary-deep shadow-warm">
         {name}
       </div>
       <ul className="rounded-lg border border-border bg-secondary/40 px-4 py-2 text-center text-xs leading-relaxed text-muted-foreground">
@@ -66,7 +66,7 @@ export function OrgChart() {
                 <span className="mb-1 text-[10px] font-bold uppercase tracking-widest text-primary/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="font-serif text-base font-bold leading-snug text-primary-deep">
+                <h3 className="text-base font-bold leading-snug text-primary-deep">
                   {com.name}
                 </h3>
               </span>

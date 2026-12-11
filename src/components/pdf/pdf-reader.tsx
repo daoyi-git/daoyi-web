@@ -211,7 +211,7 @@ export function PdfReader({ url, title, backHref = "/" }: PdfReaderProps) {
           >
             <ChevronLeft className="size-5" aria-hidden="true" />
           </Link>
-          <h1 className="truncate font-serif text-base font-medium md:text-lg">
+          <h1 className="truncate text-base font-medium md:text-lg">
             {title}
           </h1>
         </div>

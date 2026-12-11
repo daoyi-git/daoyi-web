@@ -17,7 +17,7 @@ export default function ContactUsPage() {
         <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
           護持道務
         </p>
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-bold text-foreground md:text-4xl">
+        <h1 className="flex items-center gap-3 text-3xl font-bold text-foreground md:text-4xl">
           <HandHeart className="size-8 text-primary" aria-hidden="true" />
           贊助本會
         </h1>
@@ -33,7 +33,7 @@ export default function ContactUsPage() {
             <span className="grid size-10 place-items-center rounded-xl bg-secondary text-primary">
               <Landmark className="size-5" aria-hidden="true" />
             </span>
-            <h2 className="font-serif text-xl font-bold text-foreground">
+            <h2 className="text-xl font-bold text-foreground">
               繳會員年費 / 小額捐款
             </h2>
           </div>
@@ -61,7 +61,7 @@ export default function ContactUsPage() {
               <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 帳號
               </dt>
-              <dd className="mt-1 font-mono text-lg font-bold tabular-nums text-primary-deep">
+              <dd className="mt-1 text-lg font-bold tabular-nums text-primary-deep">
                 20310056081
               </dd>
             </div>
@@ -74,7 +74,7 @@ export default function ContactUsPage() {
             <span className="grid size-10 place-items-center rounded-xl bg-secondary text-primary">
               <Receipt className="size-5" aria-hidden="true" />
             </span>
-            <h2 className="font-serif text-xl font-bold text-foreground">
+            <h2 className="text-xl font-bold text-foreground">
               開立收據 / 統一發票
             </h2>
           </div>
@@ -94,7 +94,7 @@ export default function ContactUsPage() {
               <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 統一編號
               </dt>
-              <dd className="mt-1 font-mono text-lg font-bold tabular-nums text-primary-deep">
+              <dd className="mt-1 text-lg font-bold tabular-nums text-primary-deep">
                 91177786
               </dd>
             </div>
@@ -110,7 +110,7 @@ export default function ContactUsPage() {
           <div>
             <h2
               id="contact-heading"
-              className="font-serif text-xl font-bold text-foreground dark:text-foreground"
+              className="text-xl font-bold text-foreground dark:text-foreground"
             >
               聯絡本會
             </h2>

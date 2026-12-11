@@ -90,7 +90,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --font-sans: "Noto Sans TC Variable", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-serif: "Noto Serif TC Variable", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
 
   --shadow-warm: 0 4px 20px -8px rgb(166 90 46 / 0.18);
   --shadow-warm-lg: 0 12px 40px -12px rgb(166 90 46 / 0.22);
@@ -105,8 +104,5 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, h3, h4 {
-    font-family: var(--font-serif);
   }
 }

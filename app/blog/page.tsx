@@ -19,7 +19,7 @@ export default async function BlogPage() {
         <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
           道務紀實
         </p>
-        <h1 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
+        <h1 className="text-3xl font-bold text-foreground md:text-4xl">
           班會報導
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">

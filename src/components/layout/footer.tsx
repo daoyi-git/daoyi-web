@@ -21,7 +21,7 @@ export function Footer() {
               className="size-10 shrink-0"
             />
             <span className="flex flex-col leading-tight">
-              <span className="font-serif text-lg font-bold text-foreground">
+              <span className="text-lg font-bold text-foreground">
                 {siteConfig.fullName}
               </span>
               <span className="text-[10px] uppercase tracking-wider text-muted-foreground">

@@ -36,7 +36,7 @@ export function GleaningsViewer() {
           >
             <X className="size-5" aria-hidden="true" />
           </Link>
-          <h1 className="max-w-[200px] truncate font-serif text-lg font-medium md:max-w-md">
+          <h1 className="max-w-[200px] truncate text-lg font-medium md:max-w-md">
             {title || "拾穗集"}
           </h1>
         </div>

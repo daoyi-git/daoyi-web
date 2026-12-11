@@ -21,7 +21,7 @@ function SectionHeading({
       <span className="grid size-10 place-items-center rounded-xl bg-secondary text-primary">
         {icon}
       </span>
-      <h2 className="font-serif text-2xl font-bold text-foreground">{children}</h2>
+      <h2 className="text-2xl font-bold text-foreground">{children}</h2>
     </div>
   );
 }
@@ -51,7 +51,7 @@ export function FeatureSections() {
             </div>
             <div className="flex flex-col justify-center gap-2 p-5">
               <Badge className="w-fit rounded-full">{featuredPerson.badge}</Badge>
-              <h3 className="font-serif text-lg font-bold leading-snug text-foreground transition group-hover:text-primary">
+              <h3 className="text-lg font-bold leading-snug text-foreground transition group-hover:text-primary">
                 {featuredPerson.title}
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -91,7 +91,7 @@ export function FeatureSections() {
                     <div className="absolute inset-x-3 inset-y-4 left-6 flex flex-col items-center justify-center rounded-sm border border-amber-200/40">
                       <span className="absolute -top-px left-1/2 h-px w-8 -translate-x-1/2 bg-amber-200/50" />
                       <span
-                        className={`px-2 text-center font-serif text-lg font-bold leading-snug tracking-wide ${book.ink} [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]`}
+                        className={`px-2 text-center text-lg font-bold leading-snug tracking-wide ${book.ink} [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]`}
                       >
                         {book.title}
                       </span>
@@ -136,7 +136,7 @@ export function FeatureSections() {
                 <span className="text-[10px] font-bold tracking-widest text-muted-foreground">
                   生平事蹟
                 </span>
-                <span className="font-serif text-xl font-bold text-primary-deep transition group-hover:text-primary">
+                <span className="text-xl font-bold text-primary-deep transition group-hover:text-primary">
                   {g.name}
                 </span>
                 <span className="text-sm text-muted-foreground">{g.subtitle}</span>

@@ -101,7 +101,7 @@ export function VideoPageClient({
         <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
           影音典藏
         </p>
-        <h1 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
+        <h1 className="text-3xl font-bold text-foreground md:text-4xl">
           聖樂影音
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -123,7 +123,7 @@ export function VideoPageClient({
             <section aria-labelledby="activity-videos-heading">
               <h2
                 id="activity-videos-heading"
-                className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-foreground dark:text-foreground"
+                className="mb-5 flex items-center gap-2 text-xl font-semibold text-foreground dark:text-foreground"
               >
                 <Clapperboard className="size-5 text-primary dark:text-primary" aria-hidden="true" />
                 活動影片
@@ -134,7 +134,7 @@ export function VideoPageClient({
           <section aria-labelledby="general-videos-heading">
             <h2
               id="general-videos-heading"
-              className="mb-5 font-serif text-xl font-semibold text-foreground dark:text-foreground"
+              className="mb-5 text-xl font-semibold text-foreground dark:text-foreground"
             >
               影片典藏
             </h2>

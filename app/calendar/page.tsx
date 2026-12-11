@@ -16,7 +16,7 @@ export default async function CalendarPage() {
         <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
           活動行事曆
         </p>
-        <h1 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
+        <h1 className="text-3xl font-bold text-foreground md:text-4xl">
           行事曆
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
