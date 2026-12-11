@@ -4,6 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/src/components/layout/navbar";
 import { Footer } from "@/src/components/layout/footer";
 import { BackToTop } from "@/src/components/layout/back-to-top";
+import "@fontsource-variable/noto-sans-tc/wght.css";
+import "@fontsource-variable/noto-serif-tc/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
