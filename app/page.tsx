@@ -52,7 +52,7 @@ export default async function HomePage() {
                 href={siteConfig.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-warm transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full bg-primary-deep px-6 py-3 font-medium text-primary-foreground shadow-warm transition hover:brightness-95 dark:bg-primary"
               >
                 <Facebook className="size-5" aria-hidden="true" />
                 道一關懷協會　歡迎加入
@@ -74,16 +74,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 聖樂影音（Suspense 串流，載入時顯示骨架） */}
-      <Suspense fallback={<VideoSectionSkeleton />}>
-        <VideoSection />
-      </Suspense>
-
-      {/* 人物分享 + 好書閱讀 + 拾穗集 */}
-      <FeatureSections />
-
       {/* 近期報導 */}
-      <section className="container mx-auto px-4 pb-8">
+      <section className="container mx-auto px-4 pt-10 md:pt-12">
         <div className="mb-8 flex items-end justify-between">
           <div>
             <p className="mb-2 text-sm font-medium uppercase tracking-widest text-primary">
@@ -108,6 +100,14 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 聖樂影音（Suspense 串流，載入時顯示骨架） */}
+      <Suspense fallback={<VideoSectionSkeleton />}>
+        <VideoSection />
+      </Suspense>
+
+      {/* 人物分享 + 好書閱讀 + 拾穗集 */}
+      <FeatureSections />
     </main>
   );
 }
