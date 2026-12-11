@@ -70,7 +70,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
     today.getDate() === day;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+    <div className="grid items-start gap-8 lg:grid-cols-[1fr_320px]">
       {/* 月曆 */}
       <div className="rounded-2xl border border-border bg-card p-4 shadow-warm md:p-6">
         <div className="mb-5 flex items-center justify-between">
@@ -176,7 +176,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
             本月暫無活動
           </p>
         ) : (
-          <ul className="flex max-h-[560px] flex-col gap-3 overflow-y-auto pr-1">
+          <ul className="flex flex-col gap-3">
             {monthEvents.map((e, i) => {
               const d = new Date(e.date);
               return (
