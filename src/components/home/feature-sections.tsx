@@ -62,19 +62,19 @@ export function FeatureSections() {
         </div>
 
         {/* 好書閱讀 */}
-        <div>
+        <div className="min-w-0">
           <SectionHeading icon={<BookOpen className="size-5" aria-hidden="true" />}>
             好書閱讀
           </SectionHeading>
 
           {/* 木質書架 */}
-          <div className="relative rounded-2xl bg-linear-to-b from-[#caa775] to-[#a9824f] p-6 pb-3 shadow-warm">
-            <div className="flex items-end justify-center gap-7" style={{ perspective: "1200px" }}>
+          <div className="relative rounded-2xl bg-linear-to-b from-[#caa775] to-[#a9824f] p-4 pb-3 shadow-warm sm:px-6 sm:pt-6">
+            <div className="flex items-end justify-center gap-4 sm:gap-7" style={{ perspective: "1200px" }}>
               {books.map((book) => (
                 <Link
                   key={book.href}
                   href={book.href}
-                  className="group relative block h-52 w-36 shrink-0 transition-transform duration-300 ease-out hover:-translate-y-3"
+                  className="group relative block aspect-[9/13] w-36 min-w-0 transition-transform duration-300 ease-out hover:-translate-y-3"
                   aria-label={`翻閱 ${book.title}`}
                   style={{ transformStyle: "preserve-3d" }}
                 >
@@ -91,7 +91,7 @@ export function FeatureSections() {
                     <div className="absolute inset-x-3 inset-y-4 left-6 flex flex-col items-center justify-center rounded-sm border border-amber-200/40">
                       <span className="absolute -top-px left-1/2 h-px w-8 -translate-x-1/2 bg-amber-200/50" />
                       <span
-                        className={`px-2 text-center text-lg font-bold leading-snug tracking-wide ${book.ink} [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]`}
+                        className={`px-1 text-center text-sm font-bold leading-snug tracking-wide sm:px-2 sm:text-lg ${book.ink} [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]`}
                       >
                         {book.title}
                       </span>

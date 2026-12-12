@@ -120,20 +120,23 @@ export async function getCategories(): Promise<string[]> {
 
 /**
  * 取得活動照片池（首頁 hero 照片輪播用）。
- * 蒐集所有文章的所有圖片（本地 + Cloudinary），回傳完整池，
- * 由 client 端 PhotoCarousel 每次 reload 隨機抽，附來源文章連結。
+ * 在產生首頁時從所有文章隨機挑選候選照片，讓 PhotoCarousel 每次載入從中抽取。
  */
-export async function getRandomActivityPhotos(): Promise<
-  { src: string; href: string; title: string }[]
-> {
-  const all = await getAllArticles();
+export function getRandomActivityPhotos(articles: readonly UnifiedArticle[]) {
+  const limit = 48;
   const pool: { src: string; href: string; title: string }[] = [];
+  let seen = 0;
 
-  for (const article of all) {
+  for (const article of articles) {
     const imgs = article.images.length > 0 ? article.images : [article.coverImage];
     for (const src of imgs) {
-      if (src) {
-        pool.push({ src, href: `/blog/${article.slug}`, title: article.title });
+      if (!src) continue;
+
+      // 候選池填滿後，後續照片仍有機會替換其中一筆。
+      seen += 1;
+      const index = seen <= limit ? seen - 1 : Math.floor(Math.random() * seen);
+      if (index < limit) {
+        pool[index] = { src, href: `/blog/${article.slug}`, title: article.title };
       }
     }
   }

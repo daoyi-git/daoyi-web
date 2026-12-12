@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Play, X, ChevronRight, Clapperboard } from "lucide-react";
+import { Dialog } from "radix-ui";
+import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -17,13 +19,27 @@ export function VideoSectionClient({
   channelUrl: string;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const swiper = useRef<SwiperInstance | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const moreLink = useRef<HTMLAnchorElement | null>(null);
+  const resumeAutoplay = useRef(false);
 
-  useEffect(() => {
-    if (!activeId) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActiveId(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activeId]);
+  function openVideo(id: string, button: HTMLButtonElement) {
+    opener.current = button;
+    const autoplay = swiper.current?.autoplay;
+    resumeAutoplay.current = autoplay?.running ?? false;
+    autoplay?.stop();
+    setActiveId(id);
+  }
+
+  function restoreFocus(event: Event) {
+    event.preventDefault();
+    const target = opener.current?.isConnected ? opener.current : moreLink.current;
+    target?.focus();
+    opener.current = null;
+    if (resumeAutoplay.current) swiper.current?.autoplay.start();
+    resumeAutoplay.current = false;
+  }
 
   return (
     <section className="container mx-auto px-4 py-10">
@@ -38,6 +54,7 @@ export function VideoSectionClient({
             </h2>
           </div>
           <Link
+            ref={moreLink}
             href="/video"
             className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition hover:text-primary"
           >
@@ -47,6 +64,7 @@ export function VideoSectionClient({
         </div>
 
         <Swiper
+          onSwiper={(instance) => { swiper.current = instance; }}
           modules={[Autoplay]}
           spaceBetween={16}
           slidesPerView={1.2}
@@ -61,7 +79,7 @@ export function VideoSectionClient({
           {videos.map((video) => (
             <SwiperSlide key={video.id}>
               <button
-                onClick={() => setActiveId(video.id)}
+                onClick={(event) => openVideo(video.id, event.currentTarget)}
                 className="group block w-full text-left"
                 aria-label={`播放：${video.title}`}
               >
@@ -90,36 +108,38 @@ export function VideoSectionClient({
       </div>
 
       {/* 播放 modal */}
-      {activeId && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="影片播放"
-          onClick={() => setActiveId(null)}
-        >
-          <button
-            onClick={() => setActiveId(null)}
-            className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
-            aria-label="關閉"
+      <Dialog.Root open={activeId !== null} onOpenChange={(open) => {
+        if (!open) setActiveId(null);
+      }}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            onCloseAutoFocus={restoreFocus}
+            className="fixed inset-0 z-50 m-auto aspect-video h-fit w-[calc(100%-2rem)] max-w-4xl"
           >
-            <X className="size-6" aria-hidden="true" />
-          </button>
-          <div
-            className="aspect-video w-full max-w-4xl overflow-hidden rounded-2xl bg-black"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <iframe
-              className="size-full"
-              src={`https://www.youtube.com/embed/${activeId}?autoplay=1&rel=0&modestbranding=1`}
-              title="YouTube 影片"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-        </div>
-      )}
+            <Dialog.Title className="sr-only">影片播放</Dialog.Title>
+            <Dialog.Close
+              className="fixed right-4 top-4 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              aria-label="關閉"
+            >
+              <X className="size-6" aria-hidden="true" />
+            </Dialog.Close>
+            {activeId && (
+              <div className="aspect-video overflow-hidden rounded-2xl bg-black">
+                <iframe
+                  className="size-full"
+                  src={`https://www.youtube.com/embed/${activeId}?autoplay=1&rel=0&modestbranding=1`}
+                  title="YouTube 影片"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+            )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   );
 }

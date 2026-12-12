@@ -10,10 +10,8 @@ import { FeatureSections } from "@/src/components/home/feature-sections";
 import { siteConfig } from "@/src/config/site";
 
 export default async function HomePage() {
-  const [articles, photos] = await Promise.all([
-    getAllArticles(),
-    getRandomActivityPhotos(),
-  ]);
+  const articles = await getAllArticles();
+  const photos = getRandomActivityPhotos(articles);
   const recent = articles.slice(0, 6);
 
   return (
