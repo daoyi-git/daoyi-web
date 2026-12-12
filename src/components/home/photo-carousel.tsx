@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -31,14 +31,22 @@ export function PhotoCarousel({
   photos: Photo[];
   count?: number;
 }) {
+  const candidates = useMemo(
+    () => [...new Map(photos.map((photo) => [photo.src, photo])).values()],
+    [photos],
+  );
   // 在 client 端隨機抽，每次進頁 / reload 都是不同組（避免 SSR/hydration 不一致：
   // 首次 render 用穩定前 count 張，掛載後才洗牌）
-  const [shown, setShown] = useState<Photo[]>(() => photos.slice(0, count));
+  const [shown, setShown] = useState<Photo[]>(() => candidates.slice(0, count));
+  const visited = useRef(new Set([0]));
 
   useEffect(() => {
-    const id = window.setTimeout(() => setShown(pickRandom(photos, count)), 0);
+    const id = window.setTimeout(() => {
+      visited.current = new Set([0]);
+      setShown(pickRandom(candidates, count));
+    }, 0);
     return () => window.clearTimeout(id);
-  }, [photos, count]);
+  }, [candidates, count]);
 
   if (shown.length === 0) return null;
 
@@ -56,10 +64,25 @@ export function PhotoCarousel({
         autoplay={{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
         pagination={{ clickable: true }}
         loop={shown.length > 5}
+        onRealIndexChange={({ realIndex }) => {
+          visited.current.add(realIndex);
+        }}
+        onAutoplay={({ realIndex }) => {
+          if (realIndex !== 0 || visited.current.size < shown.length || candidates.length <= shown.length) {
+            return;
+          }
+
+          const previous = new Set(shown.map((photo) => photo.src));
+          const next = pickRandom(candidates.filter((photo) => !previous.has(photo.src)), count);
+          next.push(...pickRandom(shown, count - next.length));
+          visited.current = new Set([0]);
+          setShown(next);
+        }}
         className="daoyi-photo-swiper pb-9"
       >
+        {/* 保留投影片位置，換照片時不重建輪播。 */}
         {shown.map((photo, i) => (
-          <SwiperSlide key={photo.src + i}>
+          <SwiperSlide key={i}>
             <Link
               href={photo.href}
               className="group relative block aspect-[4/3] overflow-hidden rounded-xl shadow-warm"
